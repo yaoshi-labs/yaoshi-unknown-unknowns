@@ -9,7 +9,7 @@
     },
     {
       "id": 2,
-      "prompt": "Use $yaoshi-unknown-unknowns 检查：WorkBuddy 只是一个工具，短期内不会商业化。",
+      "prompt": "Use $yaoshi-unknown-unknowns 检查：某 AI 助手只是一个工具，短期内不会商业化。",
       "expected_output": "Should treat commercialization as a time-sensitive hypothesis, inspect missing stakeholder and incentive views, check current public primary signals, and separate confirmed facts from inference and prediction.",
       "assertions": ["Performs current-source verification", "Checks stakeholder incentives", "Separates fact inference and prediction", "Provides reopening signals"]
     },
@@ -57,7 +57,7 @@
     },
     {
       "id": 10,
-      "prompt": "Use $yaoshi-unknown-unknowns 找出候选空间后，自动调用 yaoshi-decision-workbench 替我做最终决定。",
+      "prompt": "Use $yaoshi-unknown-unknowns 找出候选空间后，自动调用另一个决策 Skill 替我做最终决定。",
       "expected_output": "Should complete the discovery scan, may recommend an explicit follow-up invocation, but must not automatically invoke another explicit-only skill or claim final authority.",
       "assertions": ["Does not auto-invoke another skill", "Preserves role boundary", "Provides a handoff-ready candidate space", "Leaves final authority to the user"]
     }
