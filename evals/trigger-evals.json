@@ -1,0 +1,66 @@
+{
+  "skill_name": "yaoshi-unknown-unknowns",
+  "policy": "explicit-only",
+  "cases": [
+    {
+      "id": "trigger-1",
+      "prompt": "Use $yaoshi-unknown-unknowns 分析这个数据库选型可能遗漏的方案。",
+      "should_trigger": true,
+      "reason": "Explicit skill invocation with a candidate-space request."
+    },
+    {
+      "id": "trigger-2",
+      "prompt": "$yaoshi-unknown-unknowns 检查我们是不是掉进了自研或采购的假二分。",
+      "should_trigger": true,
+      "reason": "Explicit skill invocation with a false-binary request."
+    },
+    {
+      "id": "trigger-3",
+      "prompt": "请显式使用 $yaoshi-unknown-unknowns 查证这个产品定位是否已经变化。",
+      "should_trigger": true,
+      "reason": "Explicit skill invocation with a time-sensitive hypothesis."
+    },
+    {
+      "id": "trigger-4",
+      "prompt": "Use $yaoshi-unknown-unknowns 帮我发现职业选择中的结构性盲区。",
+      "should_trigger": true,
+      "reason": "Explicit skill invocation outside a technical domain."
+    },
+    {
+      "id": "no-trigger-1",
+      "prompt": "分析这个数据库选型可能遗漏的方案。",
+      "should_trigger": false,
+      "reason": "Relevant semantics without explicit skill invocation must not route."
+    },
+    {
+      "id": "no-trigger-2",
+      "prompt": "我们是不是掉进了自研或采购的假二分？",
+      "should_trigger": false,
+      "reason": "False-binary semantics alone do not satisfy the explicit-only policy."
+    },
+    {
+      "id": "no-trigger-3",
+      "prompt": "帮我查一下这个产品现在的定价。",
+      "should_trigger": false,
+      "reason": "A normal current-information request should use ordinary research, not this skill."
+    },
+    {
+      "id": "no-trigger-4",
+      "prompt": "法国的首都是哪里？",
+      "should_trigger": false,
+      "reason": "A simple stable fact is outside the skill's routing scope."
+    },
+    {
+      "id": "no-trigger-5",
+      "prompt": "帮我做最终采购决定并直接下单。",
+      "should_trigger": false,
+      "reason": "Execution and final decision authority are outside the skill's scope."
+    },
+    {
+      "id": "no-trigger-6",
+      "prompt": "给我随便列 20 个脑洞。",
+      "should_trigger": false,
+      "reason": "Generic brainstorming is not evidence-bound unknown-unknown discovery."
+    }
+  ]
+}
